@@ -1,0 +1,30 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: inovatec-api
+    ports:
+      - "3000:3000"
+    depends_on:
+      - database
+    env_file:
+      - .env
+    restart: unless-stopped
+
+  database:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: inovatec-db
+      POSTGRES_USER: inovatec
+      POSTGRES_PASSWORD: inovatec
+    volumes:
+      - postgres_volume:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U inovatec"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_volume:
