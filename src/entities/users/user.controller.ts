@@ -1,0 +1,79 @@
+import { Request, Response, NextFunction } from "express";
+import ControllerInterface from "../../interfaces/controller.interface";
+import { UserReadDto } from "./user.model";
+import userService, { UserService } from "./user.service";
+import { PaginatedResult } from "../../interfaces/service.interface";
+import { CreateUserInput, CreateUserSchema, IdParamSchema, PaginationSchema, UpdateUserInput, UpdateUserSchema, UserFiltersInput, UserFiltersSchema } from "./user.schemas";
+
+export class UserController implements ControllerInterface {
+    private userService: UserService;
+
+    constructor(userService: UserService) {
+        this.userService = userService;
+    }
+
+    async create(req: Request, res: Response, next: NextFunction): Promise<void> {
+        try {
+            const userDto: CreateUserInput = CreateUserSchema.parse(req.body);
+            const user: UserReadDto = await this.userService.create(userDto);
+            res.status(201).json(user);
+        } catch (error) {
+            next(error);
+        }
+    }
+
+    async findById(req: Request, res: Response, next: NextFunction): Promise<void> {
+        try {
+            const { id } = IdParamSchema.parse(req.params);
+            const user: UserReadDto = await this.userService.findById(id);
+            res.status(200).json(user);
+        } catch (error) {
+            next(error);
+        }
+    }
+
+    async findAll(req: Request, res: Response, next: NextFunction): Promise<void> {
+        try {
+            const { page, limit } = PaginationSchema.parse(req.query);
+            const filters: UserFiltersInput = UserFiltersSchema.parse(req.body);
+            const users: PaginatedResult<UserReadDto> = await this.userService.findMany(page, limit, filters);
+            res.status(200).json(users);
+        } catch (error) {
+            next(error);
+        }
+    }
+
+    async update(req: Request, res: Response, next: NextFunction): Promise<void> {
+        try {
+            const { id } = IdParamSchema.parse(req.params);
+            const userDto: UpdateUserInput = UpdateUserSchema.parse(req.body);
+            const user: UserReadDto = await this.userService.update(id, userDto);
+            res.status(200).json(user);
+        } catch (error) {
+            next(error);
+        }
+    }
+
+    async delete(req: Request, res: Response, next: NextFunction): Promise<void> {
+        try {
+            const { id } = IdParamSchema.parse(req.params);
+            const user = await this.userService.delete(id);
+            res.status(200).json(user);
+        } catch (error) {
+            next(error);
+        }
+    }
+
+    async findMe(req: Request, res: Response, next: NextFunction): Promise<void> {
+        try {
+            const { id } = IdParamSchema.parse(req.params);
+            const user: UserReadDto = await this.userService.findById(id);
+            res.status(200).json(user);
+        } catch (error) {
+            next(error);
+        }
+    }
+}
+
+const userController: UserController = new UserController(userService);
+export default userController;
