@@ -21,7 +21,7 @@ let loginRes: LoginResponse;
 beforeAll(async () => {
   await prisma.user.deleteMany()
 
-  const passwordHash: string = await bcrypt.hash("123456", 10);
+  const passwordHash: string = await bcrypt.hash("Senha@123", 10);
   await prisma.user.create({
     data: {
       name: "Pedro Bravim",
@@ -35,7 +35,7 @@ beforeAll(async () => {
     .post("/login")
     .send({
       email: "bravim@adm.com",
-      password: "123456"
+      password: "Senha@123"
     });
 
   loginRes = LoginResponseSchema.parse(response.body);
@@ -49,9 +49,11 @@ describe("Users E2E", () => {
       .send({
         name: "Arthur",
         email: "arthur@common.com",
-        password: "123456",
-        role: Role.COMMON
+        password: "Senha@123"
       })
+
+    console.log("Response status:", response.status);
+    console.log("Response body:", response.body);
 
     expect(response.status).toBe(201)
     expect(response.body).toHaveProperty("id")
