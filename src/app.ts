@@ -1,4 +1,5 @@
 import express, { Express, Request, Response, NextFunction } from "express";
+import cors from "cors";
 import userRouter from "./entities/users/user.router.js";
 import authRouter from "./auth/auth.router.js";
 import { authenticate } from "./auth/auth.middleware.js";
@@ -6,7 +7,9 @@ import { ZodError } from "zod";
 
 const app: Express = express();
 
+app.use(cors({ origin: "*" }));
 app.use(express.json());
+
 app.use("/users", authenticate, userRouter.getRouter());
 app.use("/", authRouter.getRouter());
 
