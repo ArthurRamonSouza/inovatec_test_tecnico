@@ -1,9 +1,9 @@
 import { Request, Response, NextFunction } from "express";
 import { Role } from "@prisma/client";
-import authService from "./auth.service";
+import authService from "./auth.service.js";
 import { JwtPayload } from "jsonwebtoken";
-import { TokenPayload, TokenPayloadSchema } from "./auth.schemas";
-import { IdParamSchema } from "../entities/users/user.schemas";
+import { TokenPayload, TokenPayloadSchema } from "./auth.schemas.js";
+import { IdParamSchema } from "../entities/users/user.schemas.js";
 
 declare global {
     namespace Express {

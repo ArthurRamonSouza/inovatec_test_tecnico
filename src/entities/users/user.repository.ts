@@ -1,7 +1,7 @@
 import { Prisma, PrismaClient } from "@prisma/client";
-import RepositoryInterface from "../../interfaces/repository.interface";
-import { UserCreatePersistence, UserModel } from "./user.model";
-import { prisma } from "../../database/orm";
+import RepositoryInterface from "../../interfaces/repository.interface.js";
+import { UserCreatePersistence, UserModel } from "./user.model.js";
+import { prisma } from "../../database/orm.js";
 
 export class UserRepository implements RepositoryInterface<UserModel, UserCreatePersistence> {
     private prismaClient: PrismaClient;

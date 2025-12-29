@@ -1,8 +1,8 @@
 import bcrypt from "bcrypt";
 import jwt, { JwtPayload } from "jsonwebtoken";
-import { UserModel } from "../entities/users/user.model";
-import userRepository, { UserRepository } from "../entities/users/user.repository";
-import { TokenPayload, UserLoginInput } from "./auth.schemas";
+import { UserModel } from "../entities/users/user.model.js";
+import userRepository, { UserRepository } from "../entities/users/user.repository.js";
+import { TokenPayload, UserLoginInput } from "./auth.schemas.js";
 
 const JWT_SECRET: string = process.env.JWT_SECRET || "1";
 const JWT_EXPIRES_IN = "1h";

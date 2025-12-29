@@ -1,6 +1,6 @@
 import { Router } from "express";
-import authController, { AuthController } from "./auth.controller";
-import RouterInterface from "../interfaces/router.interface";
+import authController, { AuthController } from "./auth.controller.js";
+import RouterInterface from "../interfaces/router.interface.js";
 
 export class AuthRouter implements RouterInterface {
     public router: Router;

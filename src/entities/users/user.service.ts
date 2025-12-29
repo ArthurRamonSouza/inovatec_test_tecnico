@@ -1,9 +1,9 @@
 import { Role } from "@prisma/client";
-import authService, { AuthService } from "../../auth/auth.service";
-import ServiceInterface, { PaginatedResult } from "../../interfaces/service.interface";
-import { UserCreatePersistence, UserModel, userModelToUserReadDto, UserReadDto } from "./user.model";
-import userRepository, { UserRepository } from "./user.repository";
-import { CreateUserInput, UpdateUserInput, UserFiltersInput } from "./user.schemas";
+import authService, { AuthService } from "../../auth/auth.service.js";
+import ServiceInterface, { PaginatedResult } from "../../interfaces/service.interface.js";
+import { UserCreatePersistence, UserModel, userModelToUserReadDto, UserReadDto } from "./user.model.js";
+import userRepository, { UserRepository } from "./user.repository.js";
+import { CreateUserInput, UpdateUserInput, UserFiltersInput } from "./user.schemas.js";
 
 export class UserService implements ServiceInterface<UserModel, CreateUserInput, UserReadDto, UpdateUserInput> {
     private userRepository: UserRepository;

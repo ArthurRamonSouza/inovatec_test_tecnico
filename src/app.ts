@@ -1,7 +1,7 @@
 import express, { Express } from "express";
-import userRouter from "./entities/users/user.router";
-import authRouter from "./auth/auth.router";
-import { authenticate } from "./auth/auth.middleware";
+import userRouter from "./entities/users/user.router.js";
+import authRouter from "./auth/auth.router.js";
+import { authenticate } from "./auth/auth.middleware.js";
 
 const app: Express = express();
 

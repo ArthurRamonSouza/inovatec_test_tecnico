@@ -1,9 +1,9 @@
 import { Request, Response, NextFunction } from "express";
-import ControllerInterface from "../../interfaces/controller.interface";
-import { UserReadDto } from "./user.model";
-import userService, { UserService } from "./user.service";
-import { PaginatedResult } from "../../interfaces/service.interface";
-import { CreateUserInput, CreateUserSchema, IdParamSchema, PaginationSchema, UpdateUserInput, UpdateUserSchema, UserFiltersInput, UserFiltersSchema } from "./user.schemas";
+import ControllerInterface from "../../interfaces/controller.interface.js";
+import { UserReadDto } from "./user.model.js";
+import userService, { UserService } from "./user.service.js";
+import { PaginatedResult } from "../../interfaces/service.interface.js";
+import { CreateUserInput, CreateUserSchema, IdParamSchema, PaginationSchema, UpdateUserInput, UpdateUserSchema, UserFiltersInput, UserFiltersSchema } from "./user.schemas.js";
 
 export class UserController implements ControllerInterface {
     private userService: UserService;

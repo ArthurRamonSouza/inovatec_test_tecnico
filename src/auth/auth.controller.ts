@@ -1,6 +1,6 @@
 import { Request, Response, NextFunction } from "express";
-import authService, { AuthService } from "./auth.service";
-import { UserLoginInput, UserLoginSchema } from "./auth.schemas";
+import authService, { AuthService } from "./auth.service.js";
+import { UserLoginInput, UserLoginSchema } from "./auth.schemas.js";
 
 export class AuthController {
     private authService: AuthService;
