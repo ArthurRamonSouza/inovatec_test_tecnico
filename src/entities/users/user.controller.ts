@@ -4,6 +4,7 @@ import { UserReadDto } from "./user.model.js";
 import userService, { UserService } from "./user.service.js";
 import { PaginatedResult } from "../../interfaces/service.interface.js";
 import { CreateUserInput, CreateUserSchema, IdParamSchema, PaginationSchema, UpdateUserInput, UpdateUserSchema, UserFiltersInput, UserFiltersSchema } from "./user.schemas.js";
+import { TokenPayload, TokenPayloadSchema } from "../../auth/auth.schemas.js";
 
 export class UserController implements ControllerInterface {
     private userService: UserService;
@@ -66,8 +67,8 @@ export class UserController implements ControllerInterface {
 
     async findMe(req: Request, res: Response, next: NextFunction): Promise<void> {
         try {
-            const { id } = IdParamSchema.parse(req.params);
-            const user: UserReadDto = await this.userService.findById(id);
+            const tokenPayload: TokenPayload = TokenPayloadSchema.parse(req.user);
+            const user: UserReadDto = await this.userService.findById(tokenPayload.id);
             res.status(200).json(user);
         } catch (error) {
             next(error);
