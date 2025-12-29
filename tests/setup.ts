@@ -3,7 +3,7 @@ import { beforeAll, afterAll } from "vitest";
 import { prisma } from "../src/database/orm";
 
 beforeAll(async () => {
-  await prisma.$connect();
+  await prisma.user.deleteMany()
 });
 
 afterAll(async () => {
