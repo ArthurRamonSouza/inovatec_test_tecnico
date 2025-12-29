@@ -16,11 +16,11 @@ export class UserRouter implements RouterInterface {
     }
 
     registerRoutes(): void {
-        this.router.post("/", authorize([Role.ADMIN]), userController.create);
-        this.router.get("/", authorize([Role.ADMIN]), userController.findAll);
-        this.router.get("/:id", authorize([Role.ADMIN], true), userController.findById);
-        this.router.put("/:id", authorize([Role.ADMIN], true), userController.update);
-        this.router.delete("/:id", authorize([Role.ADMIN]), userController.delete);
+        this.router.post("/", authorize([Role.ADMIN]), (req, res, next) => this.userController.create(req, res, next));
+        this.router.get("/", authorize([Role.ADMIN]), (req, res, next) => this.userController.findAll(req, res, next));
+        this.router.get("/:id", authorize([Role.ADMIN], true), (req, res, next) => this.userController.findById(req, res, next));
+        this.router.put("/:id", authorize([Role.ADMIN], true), (req, res, next) => this.userController.update(req, res, next));
+        this.router.delete("/:id", authorize([Role.ADMIN]), (req, res, next) => this.userController.delete(req, res, next));
     }
 
     getRouter(): Router {
