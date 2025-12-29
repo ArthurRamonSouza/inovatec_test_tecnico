@@ -2,7 +2,7 @@ import { Router } from "express";
 import { Role } from "@prisma/client";
 import RouterInterface from "../../interfaces/router.interface";
 import userController, { UserController } from "./user.controller";
-import { authenticate, authorize } from "../../auth/auth.middleware";
+import {  authorize } from "../../auth/auth.middleware";
 
 
 export class UserRouter implements RouterInterface {
@@ -16,11 +16,11 @@ export class UserRouter implements RouterInterface {
     }
 
     registerRoutes(): void {
-        this.router.post("/users", authenticate, authorize([Role.ADMIN]), userController.create);
-        this.router.get("/users", authenticate, authorize([Role.ADMIN]), userController.findAll);
-        this.router.get("/users/:id", authenticate, authorize([Role.ADMIN], true), userController.findById);
-        this.router.put("/users/:id", authenticate, authorize([Role.ADMIN], true), userController.update);
-        this.router.delete("/users/:id", authenticate, authorize([Role.ADMIN]), userController.delete);
+        this.router.post("/users", authorize([Role.ADMIN]), userController.create);
+        this.router.get("/users", authorize([Role.ADMIN]), userController.findAll);
+        this.router.get("/users/:id", authorize([Role.ADMIN], true), userController.findById);
+        this.router.put("/users/:id", authorize([Role.ADMIN], true), userController.update);
+        this.router.delete("/users/:id", authorize([Role.ADMIN]), userController.delete);
     }
 
     getRouter(): Router {
