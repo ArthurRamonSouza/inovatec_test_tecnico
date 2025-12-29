@@ -1,7 +1,7 @@
 import request from "supertest";
 import { describe, it, expect, beforeAll } from "vitest";
-import app from "../../src/app";
-import { prisma } from "../../src/database/orm";
+import app from "../../src/app.js";
+import { prisma } from "../../src/database/orm.js";
 import bcrypt from "bcrypt";
 import { Role } from "@prisma/client";
 import { z } from "zod";
@@ -9,7 +9,11 @@ import { z } from "zod";
 const RoleSchema = z.enum([Role.ADMIN, Role.COMMON])
 const LoginResponseSchema = z.object({
   token: z.string(),
-  role: RoleSchema
+  user: z.object({
+    id: z.number(),
+    email: z.string(),
+    role: RoleSchema
+  })
 });
 type LoginResponse = z.infer<typeof LoginResponseSchema>;
 let loginRes: LoginResponse;
