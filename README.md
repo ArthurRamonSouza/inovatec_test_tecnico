@@ -222,7 +222,9 @@ Decisões técnicas podem ser documentadas no README ou em comentários no códi
 
 **Referências Bibliográficas**
 * [How to set up TypeScript with Express](https://kinsta.com/blog/express-typescript/)
+* [Centralized Recommendations for TSConfig bases](https://github.com/tsconfig/bases)
 * [Crie arquivos .gitignore úteis para o seu projeto](https://www.toptal.com/developers/gitignore)
 * [A Pirâmide de teste e os Testes end-to-end](https://medium.com/gtsw/a-pir%C3%A2mide-de-teste-e-os-testes-end-to-end-38f77ad3d137)
 * [Vitest, Next Generation Testing Framework](https://vitest.dev)
 * [Quickstart with Prisma ORM and Prisma Postgres](https://www.prisma.io/docs/getting-started/prisma-orm/quickstart/prisma-postgres)
+* [tsoa OpenAPI-compliant Web APIs using TypeScript and Node](https://tsoa-community.github.io/docs/)
