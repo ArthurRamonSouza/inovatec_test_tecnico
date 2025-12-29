@@ -35,7 +35,7 @@ export class UserController implements ControllerInterface {
     async findAll(req: Request, res: Response, next: NextFunction): Promise<void> {
         try {
             const { page, limit } = PaginationSchema.parse(req.query);
-            const filters: UserFiltersInput = UserFiltersSchema.parse(req.body);
+            const filters: UserFiltersInput = UserFiltersSchema.parse(req.query);
             const users: PaginatedResult<UserReadDto> = await this.userService.findMany(page, limit, filters);
             res.status(200).json(users);
         } catch (error) {
